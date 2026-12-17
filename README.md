@@ -73,6 +73,19 @@ If both the input and the output are regular files, the script checks if the
 output is actually smaller. If not, it writes a message to `stderr` and copies
 the input over the output.
 
+## Project goals
+
+The goal of this project is to provide a super simple and maximally portable
+wrapper script around the core GhostScript functionality. Nonportable additions
+are out of scope and can be easily implemented by the user for their platform
+with a wrapper script. The goal is to remain very focused and very minimal.
+
+For example, one often requested addition is to be able to overwrite input
+files in-place. That is surprisingly hard to do portably because it requires
+creating a temporary file in a portable way, which is a lot harder than it
+sounds. It's complexity that this project doesn't need, so it is considered out
+of scope.
+
 ## License and acknowledgements
 
 The script is licensed under the
